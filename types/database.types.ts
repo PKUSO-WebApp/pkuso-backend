@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.15"
+    PostgrestVersion: "14.17"
   }
   public: {
     Tables: {
@@ -22,6 +22,7 @@ export type Database = {
           id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           created_at?: string | null
@@ -44,6 +45,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -72,6 +74,7 @@ export type Database = {
           to_status: Database["public"]["Enums"]["attendanceStatus"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decided_at?: string | null
@@ -164,6 +167,7 @@ export type Database = {
           updated_by: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: never
           rehearsal_id: number
@@ -236,6 +240,7 @@ export type Database = {
           source: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           app_version?: string | null
           client_id?: string
@@ -276,6 +281,7 @@ export type Database = {
           id: string
           is_anonymous: boolean
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -309,23 +315,24 @@ export type Database = {
       }
       import_config: {
         Row: {
-          field_mapping: Json
+          field_mapping: NonNullable<Json>
           id: number
-          instrument_map: Json
+          instrument_map: NonNullable<Json>
           updated_at: string | null
           year: number
         }
+        ComputedFields: never
         Insert: {
-          field_mapping?: Json
+          field_mapping?: NonNullable<Json>
           id?: number
-          instrument_map?: Json
+          instrument_map?: NonNullable<Json>
           updated_at?: string | null
           year?: number
         }
         Update: {
-          field_mapping?: Json
+          field_mapping?: NonNullable<Json>
           id?: number
-          instrument_map?: Json
+          instrument_map?: NonNullable<Json>
           updated_at?: string | null
           year?: number
         }
@@ -338,6 +345,7 @@ export type Database = {
           instrument: string
           principal_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           assigned_by?: string | null
@@ -395,6 +403,7 @@ export type Database = {
           position: Database["public"]["Enums"]["leadershipPosition"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           appointed_at?: string
           appointed_by?: string | null
@@ -451,6 +460,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attachment_url?: string | null
           created_at?: string
@@ -499,6 +509,31 @@ export type Database = {
           },
         ]
       }
+      lunar_month_starts: {
+        Row: {
+          day_count: number
+          is_leap: boolean
+          lunar_year: number
+          month: number
+          start_date: string
+        }
+        ComputedFields: never
+        Insert: {
+          day_count: number
+          is_leap?: boolean
+          lunar_year: number
+          month: number
+          start_date: string
+        }
+        Update: {
+          day_count?: number
+          is_leap?: boolean
+          lunar_year?: number
+          month?: number
+          start_date?: string
+        }
+        Relationships: []
+      }
       member_info: {
         Row: {
           college: string | null
@@ -510,6 +545,7 @@ export type Database = {
           instrument_code: number | null
           instrument_name: string | null
         }
+        ComputedFields: never
         Insert: {
           college?: string | null
           created_at?: string | null
@@ -539,6 +575,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           flowers_count?: number
           likes_count?: number
@@ -580,6 +617,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category: Database["public"]["Enums"]["notificationCategory"]
           content: string
@@ -634,6 +672,7 @@ export type Database = {
           title: string
           type: Database["public"]["Enums"]["postType"]
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           contact_info?: string | null
@@ -686,6 +725,7 @@ export type Database = {
           granted_by: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           capability: string
           granted_at?: string
@@ -755,6 +795,7 @@ export type Database = {
           status: Database["public"]["Enums"]["profileStatus"] | null
           wechat_openid: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           birthday?: string | null
@@ -820,6 +861,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           address?: string | null
@@ -856,6 +898,7 @@ export type Database = {
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           created_at?: string
@@ -925,6 +968,7 @@ export type Database = {
           updated_at: string
           updated_fields: string | null
         }
+        ComputedFields: never
         Insert: {
           checkin_lat?: number | null
           checkin_lng?: number | null
@@ -988,6 +1032,7 @@ export type Database = {
           weekly_start_week: number | null
           weekly_start_year: number | null
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           created_at?: string | null
@@ -1049,6 +1094,120 @@ export type Database = {
           },
         ]
       }
+      scheduled_notification_deliveries: {
+        Row: {
+          created_at: string
+          occurrence_date: string
+          schedule_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          occurrence_date: string
+          schedule_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          occurrence_date?: string
+          schedule_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scheduled_notification_deliveries_schedule_id_fkey"
+            columns: ["schedule_id"]
+            isOneToOne: false
+            referencedRelation: "scheduled_notifications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "scheduled_notification_deliveries_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "scheduled_notification_deliveries_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles_roster"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      scheduled_notifications: {
+        Row: {
+          content: string
+          created_at: string
+          created_by: string | null
+          enabled: boolean
+          id: string
+          kind: string
+          lunar_day: number | null
+          lunar_day_last: boolean
+          lunar_month: number | null
+          repeat_yearly: boolean
+          send_at: string | null
+          send_time: string
+          sent_at: string | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: string
+          created_at?: string
+          created_by?: string | null
+          enabled?: boolean
+          id?: string
+          kind: string
+          lunar_day?: number | null
+          lunar_day_last?: boolean
+          lunar_month?: number | null
+          repeat_yearly?: boolean
+          send_at?: string | null
+          send_time?: string
+          sent_at?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          created_by?: string | null
+          enabled?: boolean
+          id?: string
+          kind?: string
+          lunar_day?: number | null
+          lunar_day_last?: boolean
+          lunar_month?: number | null
+          repeat_yearly?: boolean
+          send_at?: string | null
+          send_time?: string
+          sent_at?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scheduled_notifications_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "scheduled_notifications_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles_roster"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       schedules: {
         Row: {
           author_id: string | null
@@ -1060,6 +1219,7 @@ export type Database = {
           start_time: string
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           created_at?: string | null
@@ -1117,6 +1277,7 @@ export type Database = {
           member_name: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           group_name: string
           member_name: string
@@ -1151,6 +1312,7 @@ export type Database = {
           leader_id: string
           section: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           assigned_by?: string | null
@@ -1208,6 +1370,7 @@ export type Database = {
           updated_by: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           preferred_sub_part?: number | null
           updated_at?: string
@@ -1260,6 +1423,7 @@ export type Database = {
           name: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           can_lead?: boolean
           can_principal?: boolean
@@ -1288,6 +1452,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           composer?: string | null
           created_at?: string | null
@@ -1328,25 +1493,26 @@ export type Database = {
           file_id: string
           page: number
           replaced_at: string
-          strokes: Json
+          strokes: NonNullable<Json>
           user_id: string
           version: string
         }
+        ComputedFields: never
         Insert: {
           file_id: string
           page: number
           replaced_at?: string
-          strokes: Json
+          strokes: NonNullable<Json>
           user_id: string
-          version?: string
+          version?: never
         }
         Update: {
           file_id?: string
           page?: number
           replaced_at?: string
-          strokes?: Json
+          strokes?: NonNullable<Json>
           user_id?: string
-          version?: string
+          version?: never
         }
         Relationships: [
           {
@@ -1375,6 +1541,7 @@ export type Database = {
           source_file_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name: string
@@ -1428,26 +1595,27 @@ export type Database = {
         Row: {
           file_id: string
           page: number
-          strokes: Json
+          strokes: NonNullable<Json>
           updated_at: string
           user_id: string
           version: string | null
         }
+        ComputedFields: never
         Insert: {
           file_id: string
           page: number
-          strokes?: Json
+          strokes?: NonNullable<Json>
           updated_at?: string
           user_id: string
-          version?: string | null
+          version?: never
         }
         Update: {
           file_id?: string
           page?: number
-          strokes?: Json
+          strokes?: NonNullable<Json>
           updated_at?: string
           user_id?: string
-          version?: string | null
+          version?: never
         }
         Relationships: [
           {
@@ -1479,6 +1647,7 @@ export type Database = {
           sub_parts: number[]
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           file_name: string
@@ -1535,6 +1704,7 @@ export type Database = {
           sheet_music_id: string | null
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -1580,6 +1750,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           copies: number
           file_id: string
@@ -1629,24 +1800,25 @@ export type Database = {
           replaced_at: string
           replaced_by: string | null
           share_id: string
-          strokes: Json
+          strokes: NonNullable<Json>
           version: string
         }
+        ComputedFields: never
         Insert: {
           page: number
           replaced_at?: string
           replaced_by?: string | null
           share_id: string
-          strokes: Json
-          version?: string
+          strokes: NonNullable<Json>
+          version?: never
         }
         Update: {
           page?: number
           replaced_at?: string
           replaced_by?: string | null
           share_id?: string
-          strokes?: Json
-          version?: string
+          strokes?: NonNullable<Json>
+          version?: never
         }
         Relationships: [
           {
@@ -1684,28 +1856,29 @@ export type Database = {
           page: number
           share_id: string
           source_page_count: number | null
-          strokes: Json
+          strokes: NonNullable<Json>
           updated_at: string
           updated_by: string | null
           version: string | null
         }
+        ComputedFields: never
         Insert: {
           page: number
           share_id: string
           source_page_count?: number | null
-          strokes?: Json
+          strokes?: NonNullable<Json>
           updated_at?: string
           updated_by?: string | null
-          version?: string | null
+          version?: never
         }
         Update: {
           page?: number
           share_id?: string
           source_page_count?: number | null
-          strokes?: Json
+          strokes?: NonNullable<Json>
           updated_at?: string
           updated_by?: string | null
-          version?: string | null
+          version?: never
         }
         Relationships: [
           {
@@ -1743,25 +1916,26 @@ export type Database = {
           page: number
           replaced_at: string
           share_id: string
-          strokes: Json
+          strokes: NonNullable<Json>
           user_id: string
           version: string
         }
+        ComputedFields: never
         Insert: {
           page: number
           replaced_at?: string
           share_id: string
-          strokes: Json
+          strokes: NonNullable<Json>
           user_id: string
-          version?: string
+          version?: never
         }
         Update: {
           page?: number
           replaced_at?: string
           share_id?: string
-          strokes?: Json
+          strokes?: NonNullable<Json>
           user_id?: string
-          version?: string
+          version?: never
         }
         Relationships: [
           {
@@ -1784,26 +1958,27 @@ export type Database = {
         Row: {
           page: number
           share_id: string
-          strokes: Json
+          strokes: NonNullable<Json>
           updated_at: string
           user_id: string
           version: string | null
         }
+        ComputedFields: never
         Insert: {
           page: number
           share_id: string
-          strokes?: Json
+          strokes?: NonNullable<Json>
           updated_at?: string
           user_id: string
-          version?: string | null
+          version?: never
         }
         Update: {
           page?: number
           share_id?: string
-          strokes?: Json
+          strokes?: NonNullable<Json>
           updated_at?: string
           user_id?: string
-          version?: string | null
+          version?: never
         }
         Relationships: [
           {
@@ -1828,24 +2003,25 @@ export type Database = {
           page: number
           replaced_at: string
           replaced_by: string | null
-          strokes: Json
+          strokes: NonNullable<Json>
           version: string
         }
+        ComputedFields: never
         Insert: {
           file_id: string
           page: number
           replaced_at?: string
           replaced_by?: string | null
-          strokes: Json
-          version?: string
+          strokes: NonNullable<Json>
+          version?: never
         }
         Update: {
           file_id?: string
           page?: number
           replaced_at?: string
           replaced_by?: string | null
-          strokes?: Json
-          version?: string
+          strokes?: NonNullable<Json>
+          version?: never
         }
         Relationships: [
           {
@@ -1883,28 +2059,29 @@ export type Database = {
           file_id: string
           page: number
           source_page_count: number | null
-          strokes: Json
+          strokes: NonNullable<Json>
           updated_at: string
           updated_by: string | null
           version: string | null
         }
+        ComputedFields: never
         Insert: {
           file_id: string
           page: number
           source_page_count?: number | null
-          strokes?: Json
+          strokes?: NonNullable<Json>
           updated_at?: string
           updated_by?: string | null
-          version?: string | null
+          version?: never
         }
         Update: {
           file_id?: string
           page?: number
           source_page_count?: number | null
-          strokes?: Json
+          strokes?: NonNullable<Json>
           updated_at?: string
           updated_by?: string | null
-          version?: string | null
+          version?: never
         }
         Relationships: [
           {
@@ -1945,6 +2122,7 @@ export type Database = {
           publisher_id: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -1988,6 +2166,7 @@ export type Database = {
           trusted: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
@@ -2023,6 +2202,7 @@ export type Database = {
           used: boolean | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string | null
@@ -2075,6 +2255,7 @@ export type Database = {
           role: Database["public"]["Enums"]["profileRole"] | null
           status: Database["public"]["Enums"]["profileStatus"] | null
         }
+        ComputedFields: never
         Relationships: []
       }
       sheet_music_annotation_share_files: {
@@ -2094,6 +2275,7 @@ export type Database = {
           title: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "sheet_music_annotation_shares_owner_id_fkey"
@@ -2146,6 +2328,7 @@ export type Database = {
           title: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -2265,7 +2448,10 @@ export type Database = {
         Args: { p_rehearsal_id: number }
         Returns: boolean
       }
-      can_manage_sheet_music: { Args: never; Returns: boolean }
+      can_manage_sheet_music: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       can_push_shared_annotation: {
         Args: { p_share_id: string }
         Returns: boolean
@@ -2292,12 +2478,15 @@ export type Database = {
           status: Database["public"]["Enums"]["leaveStatus"]
         }[]
       }
-      check_data_versions: { Args: never; Returns: Json }
+      check_data_versions: { Args: Record<PropertyKey, never>; Returns: Json }
       check_email_taken: {
         Args: { p_email: string; p_exclude_user_id: string }
         Returns: boolean
       }
-      cleanup_client_error_logs: { Args: never; Returns: number }
+      cleanup_client_error_logs: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       compute_rehearsal_attendance: {
         Args: { p_rehearsal_id: number }
         Returns: {
@@ -2344,6 +2533,10 @@ export type Database = {
         Args: { p_reason?: string; p_schedule_id: number }
         Returns: Json
       }
+      dispatch_scheduled_notifications: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       ensure_attendance_roster: {
         Args: { p_rehearsal_ids?: number[] }
         Returns: number
@@ -2353,7 +2546,7 @@ export type Database = {
         Returns: number
       }
       get_my_profile_entry: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           email: string
           full_name: string
@@ -2361,7 +2554,7 @@ export type Database = {
         }[]
       }
       get_my_session: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           session_started_at: string
           session_token: string
@@ -2405,11 +2598,11 @@ export type Database = {
         }[]
       }
       has_capability: { Args: { p_capability: string }; Returns: boolean }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_valid_sub_parts: { Args: { nums: number[] }; Returns: boolean }
       led_sections: { Args: { p_leader: string }; Returns: string[] }
       list_my_devices: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           device_id: string
@@ -2420,7 +2613,7 @@ export type Database = {
         }[]
       }
       list_rehearsal_locations: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           address: string
           id: string
@@ -2431,16 +2624,22 @@ export type Database = {
         }[]
       }
       log_client_errors: { Args: { rows: Json }; Returns: undefined }
-      my_capabilities: { Args: never; Returns: string[] }
-      my_leadership_position: { Args: never; Returns: string }
+      my_capabilities: { Args: Record<PropertyKey, never>; Returns: string[] }
+      my_leadership_position: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       my_leadership_roles: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           role: string
           scope: string
         }[]
       }
-      my_managed_sections: { Args: never; Returns: string[] }
+      my_managed_sections: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       president_attendance_export: {
         Args: {
           p_end_date?: string
@@ -2465,7 +2664,10 @@ export type Database = {
           user_id: string
         }[]
       }
-      president_capability_keys: { Args: never; Returns: string[] }
+      president_capability_keys: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       president_decide_attendance_change_request: {
         Args: {
           p_approve: boolean
@@ -2493,7 +2695,7 @@ export type Database = {
         Returns: Json
       }
       president_list_attendance_change_requests: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           decided_at: string
@@ -2519,7 +2721,7 @@ export type Database = {
         }[]
       }
       president_list_leave_requests: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           attachment_url: string
           created_at: string
@@ -2541,7 +2743,7 @@ export type Database = {
         }[]
       }
       president_list_membership_requests: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           email: string
@@ -2551,7 +2753,7 @@ export type Database = {
         }[]
       }
       president_pending_counts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           attendance_change_pending: number
           leave_pending: number
@@ -2688,7 +2890,7 @@ export type Database = {
         }[]
       }
       touch_session: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           session_started_at: string
           session_token: string
